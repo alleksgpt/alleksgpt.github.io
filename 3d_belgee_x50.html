@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подарок любимой маме • 3D-коврики для Belgee X50</title>
+  <!-- Подключаем Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключаем красивые шрифты с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Основные цветовые переменные в стиле подарочного сертификата */
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --forest-green: #2E4A36;
+      --gold: #B89352;
+      --gold-light: #DFC89B;
+      --text-main: #2D2A26;
+      --text-muted: #665E54;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      /* Лёгкая фактура тёплой бумаги */
+      background-image:
+        radial-gradient(rgba(184, 147, 82, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(46, 74, 54, 0.04) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Текстура прострочки ромбом для CSS-превью (работает как красивая заглушка до подстановки реальных фото) */
+    .diamond-quilting {
+      position: relative;
+      overflow: hidden;
+    }
+    .diamond-quilting::before {
+      content: "";
+      position: absolute;
+      inset: -20px;
+      opacity: 0.9;
+      background-image:
+        repeating-linear-gradient(45deg, var(--stitch-color) 0px, var(--stitch-color) 1.5px, transparent 1.5px, transparent 22px),
+        repeating-linear-gradient(-45deg, var(--stitch-color) 0px, var(--stitch-color) 1.5px, transparent 1.5px, transparent 22px);
+    }
+
+    /* Имитация плюшевой/ворсовой вставки второго слоя */
+    .plush-layer {
+      position: relative;
+      z-index: 2;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Варианты расцветок для превью */
+    .preview-coffee {
+      background: linear-gradient(135deg, #4A3228 0%, #3A251D 100%);
+      --stitch-color: rgba(212, 175, 132, 0.35);
+    }
+    .preview-coffee .plush-layer {
+      background: radial-gradient(circle at 30% 30%, #6A4B3D, #4C3328);
+      border: 1.5px solid rgba(212, 175, 132, 0.35);
+    }
+
+    .preview-black {
+      background: linear-gradient(135deg, #222325 0%, #141517 100%);
+      --stitch-color: rgba(255, 255, 255, 0.16);
+    }
+    .preview-black .plush-layer {
+      background: radial-gradient(circle at 30% 30%, #2C2E31, #191A1C);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .preview-black-gold {
+      background: linear-gradient(135deg, #1E1E1D 0%, #121211 100%);
+      --stitch-color: rgba(214, 179, 108, 0.55);
+    }
+    .preview-black-gold .plush-layer {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 5px),
+        linear-gradient(135deg, #5A5C5E, #3A3C3E);
+      border: 1.5px solid rgba(214, 179, 108, 0.6);
+    }
+
+    .preview-black-blue {
+      background: linear-gradient(135deg, #1A1D24 0%, #111318 100%);
+      --stitch-color: rgba(74, 144, 226, 0.65);
+    }
+    .preview-black-blue .plush-layer {
+      background: radial-gradient(circle at 30% 30%, #25282E, #16181C);
+      border: 1.5px solid rgba(74, 144, 226, 0.55);
+    }
+
+    .preview-black-red {
+      background: linear-gradient(135deg, #211819 0%, #140F10 100%);
+      --stitch-color: rgba(214, 69, 69, 0.65);
+    }
+    .preview-black-red .plush-layer {
+      background: radial-gradient(circle at 30% 30%, #2A2424, #181515);
+      border: 1.5px solid rgba(214, 69, 69, 0.55);
+    }
+
+    /* Плавная анимация карточек и появления нижней панели */
+    .option-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-3px);
+    }
+    .option-card.is-selected {
+      border-color: var(--gold) !important;
+      box-shadow: 0 12px 30px rgba(184, 147, 82, 0.24), 0 0 0 2px rgba(184, 147, 82, 0.35);
+    }
+
+    /* Деликатное мерцание звёздочек */
+    @keyframes softTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .twinkle {
+      animation: softTwinkle 3.5s ease-in-out infinite;
+    }
+    .twinkle-delay {
+      animation: softTwinkle 4.2s ease-in-out 1.4s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-28 sm:pb-32">
+
+  <!-- Декоративные веточки ели по верхним углам (лёгкий inline SVG) -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 flex justify-between overflow-hidden z-0 opacity-85">
+    <!-- Левая ветка -->
+    <svg class="w-36 sm:w-52 -ml-4 -mt-4 text-[#2E4A36]" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 -10 C40 30, 85 55, 145 70" stroke="#2E4A36" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20 15 L5 45 M35 24 L25 58 M55 36 L48 72 M75 46 L74 82 M95 55 L100 88 M115 62 L126 90" stroke="#3D6147" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 15 L52 8 M35 24 L70 15 M55 36 L90 25 M75 46 L112 34 M95 55 L132 42 M115 62 L150 50" stroke="#2E4A36" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="62" cy="40" r="4.5" fill="#B5463E"/>
+      <circle cx="71" cy="46" r="4" fill="#C9564E"/>
+      <circle cx="102" cy="58" r="3.5" fill="#B89352"/>
+    </svg>
+    <!-- Правая ветка -->
+    <svg class="w-36 sm:w-52 -mr-4 -mt-4 text-[#2E4A36] transform scale-x-[-1]" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 -10 C40 30, 85 55, 145 70" stroke="#2E4A36" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20 15 L5 45 M35 24 L25 58 M55 36 L48 72 M75 46 L74 82 M95 55 L100 88 M115 62 L126 90" stroke="#3D6147" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 15 L52 8 M35 24 L70 15 M55 36 L90 25 M75 46 L112 34 M95 55 L132 42 M115 62 L150 50" stroke="#2E4A36" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="62" cy="40" r="4.5" fill="#B5463E"/>
+      <circle cx="71" cy="46" r="4" fill="#C9564E"/>
+      <circle cx="102" cy="58" r="3.5" fill="#B89352"/>
+    </svg>
+  </div>
+
+  <!-- Основной контент -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
+
+    <!-- 1. Шапка страницы -->
+    <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#DFC89B] text-[#2E4A36] text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase shadow-sm mb-5">
+        <span class="text-[#B89352] twinkle">✦</span>
+        <span>Подарочный сертификат • С Новым 2027 годом</span>
+        <span class="text-[#B89352] twinkle-delay">✦</span>
+      </div>
+
+      <h1 class="font-serif-title text-5xl sm:text-6xl font-bold text-[#2E4A36] tracking-tight leading-none mb-3">
+        Любимой маме
+      </h1>
+
+      <p class="font-serif-title italic text-2xl sm:text-3xl text-[#B89352] mb-5">
+        Для домашнего уюта в новой игрушке
+      </p>
+
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="h-px w-12 bg-[#DFC89B]"></span>
+        <svg class="w-5 h-5 text-[#B89352]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.3 9.2L21.5 11.5L14.3 13.8L12 21L9.7 13.8L2.5 11.5L9.7 9.2L12 2Z"/>
+        </svg>
+        <span class="h-px w-12 bg-[#DFC89B]"></span>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#5C544B] leading-relaxed px-2">
+        Чтобы в салоне твоего <strong class="font-semibold text-[#2E4A36]">Belgee X50</strong> всегда было чисто, тепло и красиво.
+        Выбери расцветку 3D-ковриков, которая больше всего нравится!
+      </p>
+    </header>
+
+    <!-- 2. Сетка из 5 карточек вариантов -->
+    <section aria-label="Варианты расцветок" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mb-12">
+
+      <!-- КАРТОЧКА 1 -->
+      <article
+        class="option-card group cursor-pointer bg-white rounded-2xl border-2 border-[#EAE1D3] shadow-[0_8px_24px_rgba(46,74,54,0.06)] overflow-hidden flex flex-col"
+        data-id="1"
+        data-title="Цвет кофе"
+        onclick="selectOption(1, 'Цвет кофе')"
+      >
+        <div class="relative aspect-[4/3] w-full preview-coffee diamond-quilting flex items-center justify-center p-5">
+          <!-- Бейдж с номером варианта -->
+          <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-white/95 text-[#2E4A36] text-xs font-semibold shadow-sm border border-[#DFC89B]">
+            Вариант 1
+          </span>
+          <!-- Бейдж "Выбрано" (скрыт по умолчанию) -->
+          <span class="selected-badge hidden absolute top-3 right-3 z-20 items-center gap-1 px-3 py-1 rounded-full bg-[#B89352] text-white text-xs font-semibold shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Выбрано
+          </span>
+
+          <!-- Для подстановки реального фото положите файл рядом в папку img/1.jpg -->
+          <img
+            src="img/1.jpg"
+            alt="Вариант 1 — Цвет кофе"
+            class="absolute inset-0 w-full h-full object-cover z-10 opacity-0 transition-opacity duration-300"
+            onload="this.classList.remove('opacity-0'); this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+          >
+
+          <!-- Тематическое CSS-превью (отображается, пока файл img/1.jpg не загружен) -->
+          <div class="plush-layer w-3/4 h-3/5 flex flex-col items-center justify-center text-center px-3">
+            <span class="w-7 h-7 rounded-full border border-[#DFC89B]/60 flex items-center justify-center mb-1.5 bg-[#3A251D]/80">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#8D6853]"></span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.14em] text-[#F1DEC9] font-medium">Кожа + плюш</span>
+            <span class="text-[10px] text-[#DFC89B]/80 mt-0.5">Тёплый кофейный</span>
+          </div>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold text-[#2E4A36] mb-1.5">
+              Цвет кофе
+            </h2>
+            <p class="text-sm text-[#665E54] leading-relaxed mb-5">
+              Кожа + плюш (два слоя), тёплый кофейный оттенок с прострочкой ромбом.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="select-btn w-full py-3 px-4 rounded-xl border border-[#2E4A36] text-[#2E4A36] font-medium text-sm transition-colors duration-200 hover:bg-[#2E4A36] hover:text-white"
+          >
+            Выбрать этот вариант
+          </button>
+        </div>
+      </article>
+
+      <!-- КАРТОЧКА 2 -->
+      <article
+        class="option-card group cursor-pointer bg-white rounded-2xl border-2 border-[#EAE1D3] shadow-[0_8px_24px_rgba(46,74,54,0.06)] overflow-hidden flex flex-col"
+        data-id="2"
+        data-title="Классический чёрный"
+        onclick="selectOption(2, 'Классический чёрный')"
+      >
+        <div class="relative aspect-[4/3] w-full preview-black diamond-quilting flex items-center justify-center p-5">
+          <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-white/95 text-[#2E4A36] text-xs font-semibold shadow-sm border border-[#DFC89B]">
+            Вариант 2
+          </span>
+          <span class="selected-badge hidden absolute top-3 right-3 z-20 items-center gap-1 px-3 py-1 rounded-full bg-[#B89352] text-white text-xs font-semibold shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Выбрано
+          </span>
+
+          <!-- Для подстановки реального фото положите файл рядом в папку img/2.jpg -->
+          <img
+            src="img/2.jpg"
+            alt="Вариант 2 — Классический чёрный"
+            class="absolute inset-0 w-full h-full object-cover z-10 opacity-0 transition-opacity duration-300"
+            onload="this.classList.remove('opacity-0'); this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+          >
+
+          <div class="plush-layer w-3/4 h-3/5 flex flex-col items-center justify-center text-center px-3">
+            <span class="w-7 h-7 rounded-full border border-white/25 flex items-center justify-center mb-1.5 bg-[#121315]">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#3A3C40]"></span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.14em] text-gray-100 font-medium">Кожа + плюш</span>
+            <span class="text-[10px] text-gray-400 mt-0.5">Строгий чёрный</span>
+          </div>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold text-[#2E4A36] mb-1.5">
+              Классический чёрный
+            </h2>
+            <p class="text-sm text-[#665E54] leading-relaxed mb-5">
+              Кожа + плюш (два слоя), строгий и практичный чёрный цвет.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="select-btn w-full py-3 px-4 rounded-xl border border-[#2E4A36] text-[#2E4A36] font-medium text-sm transition-colors duration-200 hover:bg-[#2E4A36] hover:text-white"
+          >
+            Выбрать этот вариант
+          </button>
+        </div>
+      </article>
+
+      <!-- КАРТОЧКА 3 -->
+      <article
+        class="option-card group cursor-pointer bg-white rounded-2xl border-2 border-[#EAE1D3] shadow-[0_8px_24px_rgba(46,74,54,0.06)] overflow-hidden flex flex-col"
+        data-id="3"
+        data-title="Чёрное золото + чёрно-серый"
+        onclick="selectOption(3, 'Чёрное золото + чёрно-серый')"
+      >
+        <div class="relative aspect-[4/3] w-full preview-black-gold diamond-quilting flex items-center justify-center p-5">
+          <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-white/95 text-[#2E4A36] text-xs font-semibold shadow-sm border border-[#DFC89B]">
+            Вариант 3
+          </span>
+          <span class="selected-badge hidden absolute top-3 right-3 z-20 items-center gap-1 px-3 py-1 rounded-full bg-[#B89352] text-white text-xs font-semibold shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Выбрано
+          </span>
+
+          <!-- Для подстановки реального фото положите файл рядом в папку img/3.jpg -->
+          <img
+            src="img/3.jpg"
+            alt="Вариант 3 — Чёрное золото + чёрно-серый"
+            class="absolute inset-0 w-full h-full object-cover z-10 opacity-0 transition-opacity duration-300"
+            onload="this.classList.remove('opacity-0'); this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+          >
+
+          <div class="plush-layer w-3/4 h-3/5 flex flex-col items-center justify-center text-center px-3">
+            <span class="w-7 h-7 rounded-full border border-[#DFC89B]/75 flex items-center justify-center mb-1.5 bg-[#1B1B1A]">
+              <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#4B4D4F] to-[#D6B36C]"></span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.14em] text-[#F5EFE6] font-medium">Двойной слой</span>
+            <span class="text-[10px] text-[#DFC89B] mt-0.5">С защитой порогов</span>
+          </div>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold text-[#2E4A36] mb-1.5">
+              Чёрное золото + чёрно-серый
+            </h2>
+            <p class="text-sm text-[#665E54] leading-relaxed mb-5">
+              Двойной слой, контрастная строчка и защитные накладки на пороги.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="select-btn w-full py-3 px-4 rounded-xl border border-[#2E4A36] text-[#2E4A36] font-medium text-sm transition-colors duration-200 hover:bg-[#2E4A36] hover:text-white"
+          >
+            Выбрать этот вариант
+          </button>
+        </div>
+      </article>
+
+      <!-- КАРТОЧКА 4 -->
+      <article
+        class="option-card group cursor-pointer bg-white rounded-2xl border-2 border-[#EAE1D3] shadow-[0_8px_24px_rgba(46,74,54,0.06)] overflow-hidden flex flex-col"
+        data-id="4"
+        data-title="Чёрный с синей строчкой"
+        onclick="selectOption(4, 'Чёрный с синей строчкой')"
+      >
+        <div class="relative aspect-[4/3] w-full preview-black-blue diamond-quilting flex items-center justify-center p-5">
+          <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-white/95 text-[#2E4A36] text-xs font-semibold shadow-sm border border-[#DFC89B]">
+            Вариант 4
+          </span>
+          <span class="selected-badge hidden absolute top-3 right-3 z-20 items-center gap-1 px-3 py-1 rounded-full bg-[#B89352] text-white text-xs font-semibold shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Выбрано
+          </span>
+
+          <!-- Для подстановки реального фото положите файл рядом в папку img/4.jpg -->
+          <img
+            src="img/4.jpg"
+            alt="Вариант 4 — Чёрный с синей строчкой"
+            class="absolute inset-0 w-full h-full object-cover z-10 opacity-0 transition-opacity duration-300"
+            onload="this.classList.remove('opacity-0'); this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+          >
+
+          <div class="plush-layer w-3/4 h-3/5 flex flex-col items-center justify-center text-center px-3">
+            <span class="w-7 h-7 rounded-full border border-[#4A90E2]/75 flex items-center justify-center mb-1.5 bg-[#111318]">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#4A90E2]"></span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.14em] text-blue-100 font-medium">Экокожа ромб</span>
+            <span class="text-[10px] text-blue-300/85 mt-0.5">Синяя строчка</span>
+          </div>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold text-[#2E4A36] mb-1.5">
+              Чёрный с синей строчкой
+            </h2>
+            <p class="text-sm text-[#665E54] leading-relaxed mb-5">
+              Экокожа с геометрическим ромбом и ярким синим акцентом.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="select-btn w-full py-3 px-4 rounded-xl border border-[#2E4A36] text-[#2E4A36] font-medium text-sm transition-colors duration-200 hover:bg-[#2E4A36] hover:text-white"
+          >
+            Выбрать этот вариант
+          </button>
+        </div>
+      </article>
+
+      <!-- КАРТОЧКА 5 -->
+      <article
+        class="option-card group cursor-pointer bg-white rounded-2xl border-2 border-[#EAE1D3] shadow-[0_8px_24px_rgba(46,74,54,0.06)] overflow-hidden flex flex-col md:col-span-2 lg:col-span-1"
+        data-id="5"
+        data-title="Чёрный с красной строчкой"
+        onclick="selectOption(5, 'Чёрный с красной строчкой')"
+      >
+        <div class="relative aspect-[4/3] w-full preview-black-red diamond-quilting flex items-center justify-center p-5">
+          <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-white/95 text-[#2E4A36] text-xs font-semibold shadow-sm border border-[#DFC89B]">
+            Вариант 5
+          </span>
+          <span class="selected-badge hidden absolute top-3 right-3 z-20 items-center gap-1 px-3 py-1 rounded-full bg-[#B89352] text-white text-xs font-semibold shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Выбрано
+          </span>
+
+          <!-- Для подстановки реального фото положите файл рядом в папку img/5.jpg -->
+          <img
+            src="img/5.jpg"
+            alt="Вариант 5 — Чёрный с красной строчкой"
+            class="absolute inset-0 w-full h-full object-cover z-10 opacity-0 transition-opacity duration-300"
+            onload="this.classList.remove('opacity-0'); this.nextElementSibling.style.display='none';"
+            onerror="this.style.display='none';"
+          >
+
+          <div class="plush-layer w-3/4 h-3/5 flex flex-col items-center justify-center text-center px-3">
+            <span class="w-7 h-7 rounded-full border border-[#D64545]/75 flex items-center justify-center mb-1.5 bg-[#140F10]">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#D64545]"></span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.14em] text-red-100 font-medium">Экокожа ромб</span>
+            <span class="text-[10px] text-red-300/85 mt-0.5">Красная строчка</span>
+          </div>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif-title text-2xl font-bold text-[#2E4A36] mb-1.5">
+              Чёрный с красной строчкой
+            </h2>
+            <p class="text-sm text-[#665E54] leading-relaxed mb-5">
+              Экокожа с геометрическим ромбом и эффектным красным акцентом.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="select-btn w-full py-3 px-4 rounded-xl border border-[#2E4A36] text-[#2E4A36] font-medium text-sm transition-colors duration-200 hover:bg-[#2E4A36] hover:text-white"
+          >
+            Выбрать этот вариант
+          </button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 3. Блок с результатом выбора внизу страницы -->
+    <section
+      id="selection-summary"
+      class="hidden max-w-2xl mx-auto mb-12 bg-white rounded-2xl border-2 border-[#DFC89B] p-6 sm:p-8 text-center shadow-[0_12px_32px_rgba(184,147,82,0.14)]"
+    >
+      <p class="text-xs uppercase tracking-[0.16em] text-[#B89352] font-semibold mb-2">
+        Твой выбор
+      </p>
+      <h3 id="summary-title" class="font-serif-title text-3xl sm:text-4xl font-bold text-[#2E4A36] mb-3">
+        Ты выбрала: Вариант 1 — Цвет кофе
+      </h3>
+      <p class="text-sm sm:text-base text-[#5C544B] leading-relaxed mb-6">
+        Просто сообщи номер выбранного варианта сыну, и подарок скоро будет у тебя!
+      </p>
+      <button
+        type="button"
+        onclick="copyChoice()"
+        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2E4A36] hover:bg-[#233A2A] text-white font-medium text-sm sm:text-base shadow-md transition-all duration-200 active:scale-95"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>Скопировать номер</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- 4. Подвал -->
+  <footer class="relative z-10 text-center py-8 px-4 border-t border-[#EAE1D3] mt-auto">
+    <p class="font-serif-title italic text-xl text-[#2E4A36]">
+      С любовью, от сына <span class="text-[#B89352] mx-1">•</span> С Новым 2027 годом!
+    </p>
+  </footer>
+
+  <!-- Фиксированная нижняя панель (появляется после выбора варианта) -->
+  <div
+    id="sticky-bar"
+    class="fixed inset-x-0 bottom-0 z-40 translate-y-full transition-transform duration-300 ease-out bg-white/95 backdrop-blur-md border-t-2 border-[#DFC89B] shadow-[0_-10px_30px_rgba(46,74,54,0.12)] px-4 py-3.5"
+  >
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-center sm:text-left">
+        <p id="sticky-title" class="font-semibold text-[#2E4A36] text-sm sm:text-base">
+          Ты выбрала: Вариант 1 — Цвет кофе
+        </p>
+        <p class="text-xs text-[#665E54]">
+          Сообщи номер выбранного варианта сыну, и подарок скоро будет у тебя!
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="copyChoice()"
+        class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#B89352] hover:bg-[#A48144] text-white font-medium text-sm shadow-sm transition-colors duration-200"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>Скопировать номер</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление «Скопировано!» -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed left-1/2 bottom-24 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-300 bg-[#2E4A36] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-[#DFC89B]" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+    </svg>
+    <span>Скопировано!</span>
+  </div>
+
+  <script>
+    // Храним текущий выбор пользователя
+    let selectedOption = null;
+    let toastTimer = null;
+
+    /**
+     * Обработка выбора карточки варианта
+     * @param {number} id - Номер варианта (1..5)
+     * @param {string} title - Название расцветки
+     */
+    function selectOption(id, title) {
+      selectedOption = { id, title };
+
+      // Сбрасываем выделение со всех карточек и выделяем выбранную
+      document.querySelectorAll('.option-card').forEach(card => {
+        const isCurrent = Number(card.dataset.id) === id;
+        const badge = card.querySelector('.selected-badge');
+        const btn = card.querySelector('.select-btn');
+
+        if (isCurrent) {
+          card.classList.add('is-selected');
+          badge.classList.remove('hidden');
+          badge.classList.add('inline-flex');
+          btn.textContent = '✓ Выбрано';
+          btn.classList.add('bg-[#2E4A36]', 'text-white');
+        } else {
+          card.classList.remove('is-selected');
+          badge.classList.add('hidden');
+          badge.classList.remove('inline-flex');
+          btn.textContent = 'Выбрать этот вариант';
+          btn.classList.remove('bg-[#2E4A36]', 'text-white');
+        }
+      });
+
+      // Обновляем текст в нижнем блоке и в фиксированной панели
+      const summaryText = `Ты выбрала: Вариант ${id} — ${title}`;
+      document.getElementById('summary-title').textContent = summaryText;
+      document.getElementById('sticky-title').textContent = summaryText;
+
+      // Показываем блок итогов и фиксированную панель
+      document.getElementById('selection-summary').classList.remove('hidden');
+      document.getElementById('sticky-bar').classList.remove('translate-y-full');
+    }
+
+    /**
+     * Копирование выбранного номера в буфер обмена (через document.execCommand для совместимости)
+     */
+    function copyChoice() {
+      if (!selectedOption) return;
+
+      const textToCopy = `Вариант ${selectedOption.id} — ${selectedOption.title}`;
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (err) {
+        console.error('Не удалось скопировать текст:', err);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    /**
+     * Показ всплывающего уведомления «Скопировано!»
+     */
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
